@@ -17,7 +17,8 @@ public sealed class BasicAwsCredentialsUtil : IBasicAwsCredentialsUtil
     public BasicAwsCredentialsUtil(IConfiguration configuration)
     {
         _configuration = configuration;
-        _client = new AsyncSingleton<BasicAWSCredentials>(CreateCredentials);
+        _client = new AsyncSingleton<BasicAWSCredentials>(this,
+            static (state, _) => new ValueTask<BasicAWSCredentials>(((BasicAwsCredentialsUtil)state).CreateCredentials()));
     }
 
     private BasicAWSCredentials CreateCredentials()
